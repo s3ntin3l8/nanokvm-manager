@@ -1,0 +1,39 @@
+version: 2
+updates:
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+
+  # pnpm workspace: the root lockfile covers server/ and web/.
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    cooldown:
+      default-days: 7
+    groups:
+      npm-deps:
+        patterns:
+          - '*'
+
+  - package-ecosystem: 'docker'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    cooldown:
+      default-days: 7
+    ignore:
+      # The Node major moves with .nvmrc, by hand.
+      - dependency-name: 'node'
+        update-types: ['version-update:semver-major']
+    groups:
+      docker-images:
+        patterns:
+          - '*'
